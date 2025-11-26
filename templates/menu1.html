@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú 1 - Acordeón Coca-Cola</title>
+    <link rel="stylesheet" href="../statics/styles.css">
+    <style>
+        .accordion {
+            background: linear-gradient(to right, #F40009, #D30006);
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            transition: 0.4s;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .active, .accordion:hover {
+            background: linear-gradient(to right, #D30006, #B00005);
+            transform: translateY(-2px);
+        }
+
+        .accordion:after {
+            content: '\002B';
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .active:after {
+            content: "\2212";
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: rgba(255, 255, 255, 0.1);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 15px;
+        }
+
+        .panel-content {
+            padding: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .panel-text {
+            flex: 1;
+        }
+
+        .panel-image {
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .panel-content {
+                flex-direction: column;
+            }
+            .panel-image {
+                width: 100%;
+                max-width: 250px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Menú 1 - Historia de Coca-Cola</h1>
+        <p>Descubre la fascinante historia y evolución de la marca más reconocida del mundo</p>
+    </header>
+
+    <div class="content-page">
+        <a href="../index.html" class="back-btn">← Volver al Inicio</a>
+        
+        <div class="content-section">
+            <h2 class="content-title">Historia de Coca-Cola en Acordeón</h2>
+            
+            <div class="menu-container">
+                <button class="accordion">Orígenes e Invención</button>
+                <div class="panel">
+                    <div class="panel-content">
+                        <div class="panel-text">
+                            <h3>1886 - El Nacimiento de una Leyenda</h3>
+                            <p>La Coca-Cola fue inventada el 8 de mayo de 1886 por el farmacéutico Dr. John S. Pemberton en Atlanta, Georgia. Originalmente fue concebida como un "tónico cerebral" para aliviar dolores de cabeza y combatir la fatiga.</p>
+                            <p>La fórmula secreta se mezclaba en un barril de latón y se vendía por 5 centavos el vaso en la farmacia Jacobs de Atlanta.</p>
+                        </div>
+                        <img src="../statics/images/coca-historia1.png" alt="Primera Coca-Cola" class="panel-image" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <button class="accordion">La Era Asa Candler</button>
+                <div class="panel">
+                    <div class="panel-content">
+                        <div class="panel-text">
+                            <h3>1888-1919 - Expansión Nacional</h3>
+                            <p>Asa G. Candler compró la compañía por $2,300 y transformó Coca-Cola de una simple bebida medicinal en un fenómeno nacional. Implementó agresivas campañas de marketing y estableció el sistema de franquicias.</p>
+                            <p>En 1899, Candler vendió los derechos de embotellamiento por solo $1, un movimiento que luego resultaría en billones de dólares en ventas.</p>
+                        </div>
+                        <img src="../statics/images/coca-historia2.png" alt="Publicidad vintage" class="panel-image" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <button class="accordion">Coca-Cola en la Guerra</button>
+                <div class="panel">
+                    <div class="panel-content">
+                        <div class="panel-text">
+                            <h3>1941-1945 - "Un Centavo el Vaso"</h3>
+                            <p>Durante la Segunda Guerra Mundial, el presidente Robert Woodruff prometió que "cada hombre en uniforme obtendrá una botella de Coca-Cola por 5 centavos, donde sea que esté y cueste lo que cueste".</p>
+                            <p>Se establecieron 64 plantas embotelladoras en el frente, lo que introdujo la bebida a nuevos mercados internacionales.</p>
+                        </div>
+                        <img src="../statics/images/coca-guerra.png" alt="Coca-Cola en guerra" class="panel-image" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <button class="accordion">Innovación y Nuevos Productos</button>
+                <div class="panel">
+                    <div class="panel-content">
+                        <div class="panel-text">
+                            <h3>1960-2000 - Expansión Global</h3>
+                            <p>La compañía introdujo nuevos productos como Fanta (1940), Sprite (1961), Diet Coke (1982) y Coca-Cola Zero (2005). También desarrolló innovaciones en empaques como la lata de aluminio (1960).</p>
+                            <p>Hoy opera en más de 200 países y produce más de 500 marcas diferentes de bebidas.</p>
+                        </div>
+                        <img src="../statics/images/coca-productos.png" alt="Productos Coca-Cola" class="panel-image" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <button class="accordion">Coca-Cola en el Siglo XXI</button>
+                <div class="panel">
+                    <div class="panel-content">
+                        <div class="panel-text">
+                            <h3>2000-Presente - Sustentabilidad y Digitalización</h3>
+                            <p>La compañía se ha enfocado en sostenibilidad ambiental con iniciativas como "World Without Waste" y ha adoptado la transformación digital con campañas de marketing personalizadas y e-commerce.</p>
+                            <p>Actualmente, Coca-Cola vende más de 1.9 billones de porciones diarias en todo el mundo.</p>
+                        </div>
+                        <img src="../statics/images/coca-moderna.png" alt="Coca-Cola moderna" class="panel-image" onerror="this.style.display='none'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Proyecto TP6 - Computación Gráfica y Programación Web</p>
+    </footer>
+
+    <script>
+        var acc = document.getElementsByClassName("accordion");
+        var i;
+
+        for (i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+    </script>
+</body>
+</html>

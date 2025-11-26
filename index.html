@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Formularios - Página Principal</title>
+    <link rel="stylesheet" href="statics/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Proyecto de Formularios</h1>
+        <p>Explora nuestras secciones multimedia y menús interactivos</p>
+    </header>
+
+    <main>
+        <div class="welcome-section">
+            <h2 id="welcome-message">Bienvenido/a a Nuestro Proyecto</h2>
+            <div id="user-name-display" class="user-display"></div>
+        </div>
+
+        <div class="buttons-container">
+            <!-- Botón desplegable 1: Multimedia -->
+            <div class="dropdown">
+                <button class="dropdown-btn">Multimedia</button>
+                <div class="dropdown-content">
+                    <a href="templates/multimedia1.html">Multimedia 1 - Mapas</a>
+                    <a href="templates/multimedia2.html">Multimedia 2 - Videos YouTube</a>
+                    <a href="templates/multimedia3.html">Multimedia 3 - Videos y Audio</a>
+                </div>
+            </div>
+
+            <!-- Botón desplegable 2: Menús -->
+            <div class="dropdown">
+                <button class="dropdown-btn">Menús</button>
+                <div class="dropdown-content">
+                    <a href="templates/menu1.html">Menú 1 - Acordeón</a>
+                    <a href="templates/menu2.html">Menú 2 - Pestañas</a>
+                    <a href="templates/menu3.html">Menú 3 - Lateral</a>
+                </div>
+            </div>
+
+            <!-- Botón normal: Inicio -->
+            <button class="normal-btn" onclick="window.location.href='index.html'">Inicio</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>Proyecto TP6 - Computación Gráfica y Programación Web</p>
+    </footer>
+
+    <script src="statics/js/script.js"></script>
+</body>
+</html>

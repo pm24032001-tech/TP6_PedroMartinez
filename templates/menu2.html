@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú 2 - Productos Coca-Cola</title>
+    <link rel="stylesheet" href="../statics/styles.css">
+    <style>
+        .tabs {
+            overflow: hidden;
+            background: linear-gradient(to right, #F40009, #D30006);
+            border-radius: 10px 10px 0 0;
+            display: flex;
+        }
+
+        .tabs button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            color: white;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tabs button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tabs button.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            font-weight: bold;
+        }
+
+        .tabcontent {
+            display: none;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 10px 10px;
+            animation: fadeEffect 0.5s;
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .product-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h3 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .product-info p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .product-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image {
+                width: 100%;
+                max-width: 250px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Menú 2 - Productos Coca-Cola</h1>
+        <p>Explora la diversa gama de bebidas del portafolio Coca-Cola</p>
+    </header>
+
+    <div class="content-page">
+        <a href="../index.html" class="back-btn">← Volver al Inicio</a>
+        
+        <div class="content-section">
+            <h2 class="content-title">Portafolio de Productos</h2>
+            
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tablinks active" onclick="openTab(event, 'Colas')">Bebidas Cola</button>
+                    <button class="tablinks" onclick="openTab(event, 'SinAzucar')">Sin Azúcar</button>
+                    <button class="tablinks" onclick="openTab(event, 'Sabores')">Otros Sabores</button>
+                    <button class="tablinks" onclick="openTab(event, 'Deportivas')">Bebidas Deportivas</button>
+                    <button class="tablinks" onclick="openTab(event, 'Agua')">Agua</button>
+                </div>
+
+                <div id="Colas" class="tabcontent" style="display: block;">
+                    <div class="product-card">
+                        <img src="../statics/imagenes/coca cola original.png" alt="Coca-Cola Original" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Coca-Cola Original</h3>
+                            <p>La bebida gaseosa más icónica del mundo, con su sabor único y refrescante que ha perdurado por más de 130 años. Su fórmula secreta sigue siendo uno de los secretos comerciales mejor guardados.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🍬 139 calorías</div>
+                                <div class="spec-item">🥤 355ml por porción</div>
+                                <div class="spec-item">⭐ Clásico desde 1886</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="../statics/imagenes/coca cola sin cafeina.png" alt="Coca-Cola Sin Cafeína" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Coca-Cola Sin Cafeína</h3>
+                            <p>Toda la experiencia del sabor clásico de Coca-Cola pero sin cafeína. Ideal para quienes desean disfrutar del sabor icónico en cualquier momento del día sin los efectos de la cafeína.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🚫 0mg cafeína</div>
+                                <div class="spec-item">🍬 139 calorías</div>
+                                <div class="spec-item">🌙 Para cualquier hora</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="SinAzucar" class="tabcontent">
+                    <div class="product-card">
+                        <img src="../statics/imagenes/coca cola.png" alt="Coca-Cola Zero" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Coca-Cola Zero Sugar</h3>
+                            <p>Disfruta del auténtico sabor de Coca-Cola con cero azúcar y cero calorías. Desarrollada con una fórmula avanzada que mantiene el sabor clásico que amas sin el azúcar.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🔥 0 calorías</div>
+                                <div class="spec-item">🚫 0g azúcar</div>
+                                <div class="spec-item">🎯 Sabor auténtico</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="../statics/imagenes/diet coke.png" alt="Diet Coke" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Diet Coke</h3>
+                            <p>La revolucionaria bebida que cambió el mercado en 1982. Con un sabor ligero y refrescante, fue la primera cola dietética en alcanzar popularidad mundial.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🔥 0 calorías</div>
+                                <div class="spec-item">👩‍💼 Lanzada en 1982</div>
+                                <div class="spec-item">💫 Sabor ligero</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Sabores" class="tabcontent">
+                    <div class="product-card">
+                        <img src="../statics/imagenes/sprite.png" alt="Sprite" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Sprite</h3>
+                            <p>La refrescante bebida con sabor a limón y lima que brinda un sabor nítido y limpio. Conocida por su transparencia y burbujas revitalizantes.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🍋 Sabor limón-lima</div>
+                                <div class="spec-item">💎 Bebida transparente</div>
+                                <div class="spec-item">🌿 Sin cafeína</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="../statics/imagenes/fanta.png" alt="Fanta" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Fanta</h3>
+                            <p>Nacida durante la Segunda Guerra Mundial, Fanta ofrece una explosión de sabores frutales con su característico color naranja y sabor vibrante.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">🍊 Sabor naranja</div>
+                                <div class="spec-item">🟠 Color característico</div>
+                                <div class="spec-item">🌍 Creada en 1940</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Deportivas" class="tabcontent">
+                    <div class="product-card">
+                        <img src="../statics/imagenes/power.png" alt="Powerade" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Powerade</h3>
+                            <p>Bebida deportiva diseñada para rehidratar y reponer electrolitos perdidos durante la actividad física. Con vitaminas B3, B6 y B12.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">⚡ Bebida deportiva</div>
+                                <div class="spec-item">🧂 Electrolitos</div>
+                                <div class="spec-item">💪 Para atletas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Agua" class="tabcontent">
+                    <div class="product-card">
+                        <img src="../statics/imagenes/dasani" alt="Agua Mineral" class="product-image" onerror="this.style.display='none'">
+                        <div class="product-info">
+                            <h3>Agua Mineral</h3>
+                            <p>Agua purificada a través de ósmosis inversa y mejorada con una mezcla de minerales para darle un sabor crujiente.</p>
+                            <div class="product-specs">
+                                <div class="spec-item">💧 Hidratación confiable</div>
+                                <div class="spec-item"> Libre de impurezas</div>
+                                <div class="spec-item"> Sabor ligero y consistente</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Proyecto TP6 - Computación Gráfica y Programación Web</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>

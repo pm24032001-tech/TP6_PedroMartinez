@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú 3 - Marketing Coca-Cola</title>
+    <link rel="stylesheet" href="../statics/styles.css">
+    <style>
+        .sidebar {
+            height: 100%;
+            width: 280px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(to bottom, #F40009, #A00004);
+            padding-top: 80px;
+            transition: 0.5s;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: white;
+            display: block;
+            transition: 0.3s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding-left: 35px;
+        }
+
+        .sidebar a.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-left: 4px solid #ffcc00;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 20px;
+            transition: margin-left 0.5s;
+            min-height: 100vh;
+        }
+
+        .menu-toggle {
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: linear-gradient(to right, #F40009, #D30006);
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        @media screen and (max-width: 768px) {
+            .sidebar {
+                width: 0;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .sidebar.open {
+                width: 280px;
+            }
+            .main-content.shifted {
+                margin-left: 280px;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .section-content {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .campaign-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .campaign-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .campaign-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background: white;
+            padding: 20px;
+        }
+
+        .campaign-info {
+            padding: 20px;
+        }
+
+        .campaign-info h4 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffcc00;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="#" class="active" onclick="showSection('section1')">
+            <span>🎯</span> Estrategia de Marca
+        </a>
+        <a href="#" onclick="showSection('section2')">
+            <span>📺</span> Campañas Icónicas
+        </a>
+        <a href="#" onclick="showSection('section3')">
+            <span>🌍</span> Marketing Global
+        </a>
+        <a href="#" onclick="showSection('section4')">
+            <span>📊</span> Datos y Estadísticas
+        </a>
+        <a href="#" onclick="showSection('section5')">
+            <span>⚡</span> Innovación Digital
+        </a>
+        <a href="#" onclick="showSection('section6')">
+            <span>🏆</span> Premios y Reconocimientos
+        </a>
+        <a href="../index.html" style="margin-top: 50px; background: rgba(255,255,255,0.2);">
+            <span>🏠</span> Volver al Inicio
+        </a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <header>
+            <h1>Menú 3 - Marketing Coca-Cola</h1>
+            <p>Descubre las estrategias de marketing que hicieron de Coca-Cola la marca más valiosa del mundo</p>
+        </header>
+
+        <div class="content-page">
+            <div id="section1" class="section-content active">
+                <h2>🎯 Estrategia de Marca Coca-Cola</h2>
+                <p>Coca-Cola ha construido una de las marcas más reconocidas del mundo a través de estrategias de marketing consistentes y emocionales.</p>
+                
+                <div class="campaign-grid">
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/mkt emocional.png" alt="Brand Strategy" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Marketing Emocional</h4>
+                            <p>Coca-Cola vende felicidad, no solo una bebida. Sus campañas se centran en crear conexiones emocionales con los consumidores.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/presencia global.png" alt="Global Presence" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Presencia Global Localizada</h4>
+                            <p>Mantiene consistencia global mientras adapta mensajes y sabores a culturas locales específicas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section2" class="section-content">
+                <h2>📺 Campañas Publicitarias Icónicas</h2>
+                <p>Desde 1886, Coca-Cola ha creado algunas de las campañas publicitarias más memorables de la historia.</p>
+                
+                <div class="campaign-grid">
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/osos.png" alt="Christmas Campaign" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Campanas Navideñas</h4>
+                            <p>Los icónicos osos polares y campañas navideñas se convirtieron en símbolos de compartir y alegría durante las fiestas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/personalización de botellas.png" alt="Share a Coke" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Share a Coke (2011)</h4>
+                            <p>Personalización de botellas con nombres populares, generando un 2% de aumento en ventas en EE.UU.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/comercial.png" alt="Hilltop" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>"I'd Like to Buy the World a Coke" (1971)</h4>
+                            <p>Un mensaje de unidad global que se convirtió en uno de los comerciales más famosos de la historia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section3" class="section-content">
+                <h2>🌍 Estrategia de Marketing Global</h2>
+                <p>Coca-Cola domina el mercado global con estrategias adaptadas a cada región mientras mantiene una identidad coherente.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Países</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Marcas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1.9B</span>
+                        <span class="stat-label">Porciones Diarias</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">94%</span>
+                        <span class="stat-label">Reconocimiento Global</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section4" class="section-content">
+                <h2>📊 Impacto y Estadísticas</h2>
+                <p>El poder de la marca Coca-Cola en números que demuestran su dominio en el mercado global.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">#1</span>
+                        <span class="stat-label">Marca de Bebidas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">$89B</span>
+                        <span class="stat-label">Valor de Marca</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">130+</span>
+                        <span class="stat-label">Años en Mercado</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">70%</span>
+                        <span class="stat-label">Cuota Mercado Colas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section5" class="section-content">
+                <h2>⚡ Innovación Digital y Tecnología</h2>
+                <p>Coca-Cola abraza la transformación digital con estrategias innovadoras en marketing y distribución.</p>
+                
+                <div class="campaign-grid">
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/experiencia digital.png" alt="Digital Innovation" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Experiencias Digitales</h4>
+                            <p>Realidad aumentada en empaques y experiencias inmersivas en tiendas minoristas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/seguidores.png" alt="Social Media" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Marketing en Redes Sociales</h4>
+                            <p>Campamentos de más de 100 millones de seguidores a través de todas sus plataformas sociales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section6" class="section-content">
+                <h2>🏆 Premios y Reconocimientos</h2>
+                <p>La excelencia en marketing de Coca-Cola ha sido reconocida con numerosos premios internacionales.</p>
+                
+                <div class="campaign-grid">
+                    <div class="campaign-card">
+                        <img src="../statics/imagenes/lions.png" alt="Awards" class="campaign-image" onerror="this.style.display='none'">
+                        <div class="campaign-info">
+                            <h4>Cannes Lions</h4>
+                            <p>Múltiples premios por creatividad publicitaria y efectividad en marketing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <div class="campaign-info">
+                            <h4>Effie Awards</h4>
+                            <p>Reconocimientos por campañas publicitarias efectivas y resultados medibles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <div class="campaign-info">
+                            <h4>Interbrand</h4>
+                            <p>Rankeada consistentemente entre las 3 marcas más valiosas del mundo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Proyecto TP6 - Computación Gráfica y Programación Web</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            sidebar.classList.toggle('open');
+            mainContent.classList.toggle('shifted');
+        }
+
+        function showSection(sectionId) {
+            const sections = document.getElementsByClassName('section-content');
+            for (let i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const links = document.querySelectorAll('.sidebar a');
+            for (let i = 0; i < links.length; i++) {
+                links[i].classList.remove('active');
+            }
+            event.currentTarget.classList.add('active');
+            
+            if (window.innerWidth <= 768) {
+                toggleMenu();
+            }
+        }
+    </script>
+</body>
+</html>
